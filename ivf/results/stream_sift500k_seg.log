@@ -1,0 +1,111 @@
+k-means: shared K=1024 in 2.7s; per-segment 8 x K=128 in 1.6s (build prefix only)
+[ivf_seg  ] n= 100000 recall=0.9868 q_mean=0.246ms p99=0.550ms skew=1.04
+[ivf_seg  ] n= 120000 recall=0.9886 q_mean=0.262ms p99=0.693ms skew=1.2333333333333334
+[ivf_seg  ] n= 140000 recall=0.9898 q_mean=0.299ms p99=0.821ms skew=1.0
+[ivf_seg  ] n= 160000 recall=0.9892 q_mean=0.278ms p99=0.715ms skew=1.0875
+[ivf_seg  ] n= 180000 recall=0.9886 q_mean=0.297ms p99=0.743ms skew=1.0
+[ivf_seg  ] n= 200000 recall=0.9886 q_mean=0.316ms p99=0.882ms skew=1.14
+[ivf_seg  ] n= 220000 recall=0.9840 q_mean=0.373ms p99=1.538ms skew=1.0
+[ivf_seg  ] n= 240000 recall=0.9830 q_mean=0.358ms p99=1.010ms skew=1.0
+[ivf_seg  ] n= 260000 recall=0.9822 q_mean=0.403ms p99=0.993ms skew=1.0
+[ivf_seg  ] n= 280000 recall=0.9858 q_mean=0.385ms p99=1.705ms skew=1.25
+[ivf_seg  ] n= 300000 recall=0.9862 q_mean=0.386ms p99=1.184ms skew=1.14
+[ivf_seg  ] n= 320000 recall=0.9830 q_mean=0.322ms p99=1.265ms skew=1.04375
+[ivf_seg  ] n= 340000 recall=0.9808 q_mean=0.387ms p99=1.095ms skew=1.2058823529411764
+[ivf_seg  ] n= 360000 recall=0.9846 q_mean=0.376ms p99=1.422ms skew=1.038888888888889
+[ivf_seg  ] n= 380000 recall=0.9782 q_mean=0.354ms p99=1.179ms skew=1.1473684210526316
+[ivf_seg  ] n= 400000 recall=0.9828 q_mean=0.418ms p99=2.286ms skew=1.245
+[ivf_seg  ] n= 420000 recall=0.9770 q_mean=0.350ms p99=0.969ms skew=1.0333333333333334
+[ivf_seg  ] n= 440000 recall=0.9850 q_mean=0.562ms p99=3.559ms skew=1.0954545454545455
+[ivf_seg  ] n= 460000 recall=0.9764 q_mean=0.480ms p99=2.149ms skew=1.1217391304347826
+[ivf_seg  ] n= 480000 recall=0.9824 q_mean=0.476ms p99=2.154ms skew=1.1458333333333333
+[ivf_seg  ] n= 500000 recall=0.9768 q_mean=0.506ms p99=1.315ms skew=1.168
+[ivf_seg  ] stale links 0/59153306 = 0.00%
+[ivf_seg  ] total insert time 93.2s
+[ivf      ] n= 100000 recall=0.9892 q_mean=0.365ms p99=0.878ms skew=1.04
+[ivf      ] n= 120000 recall=0.9936 q_mean=0.430ms p99=1.464ms skew=1.2333333333333334
+[ivf      ] n= 140000 recall=0.9948 q_mean=0.401ms p99=1.027ms skew=1.0
+[ivf      ] n= 160000 recall=0.9928 q_mean=0.472ms p99=1.396ms skew=1.0875
+[ivf      ] n= 180000 recall=0.9908 q_mean=0.581ms p99=1.509ms skew=1.0
+[ivf      ] n= 200000 recall=0.9928 q_mean=0.442ms p99=1.212ms skew=1.14
+[ivf      ] n= 220000 recall=0.9930 q_mean=0.326ms p99=1.101ms skew=1.0
+[ivf      ] n= 240000 recall=0.9914 q_mean=0.295ms p99=0.806ms skew=1.0
+[ivf      ] n= 260000 recall=0.9902 q_mean=0.341ms p99=0.882ms skew=1.0
+[ivf      ] n= 280000 recall=0.9892 q_mean=0.371ms p99=1.660ms skew=1.25
+[ivf      ] n= 300000 recall=0.9878 q_mean=0.352ms p99=1.202ms skew=1.14
+[ivf      ] n= 320000 recall=0.9902 q_mean=0.352ms p99=1.663ms skew=1.04375
+[ivf      ] n= 340000 recall=0.9896 q_mean=0.410ms p99=0.989ms skew=1.2058823529411764
+[ivf      ] n= 360000 recall=0.9856 q_mean=0.368ms p99=1.486ms skew=1.038888888888889
+[ivf      ] n= 380000 recall=0.9840 q_mean=0.378ms p99=1.286ms skew=1.1473684210526316
+[ivf      ] n= 400000 recall=0.9898 q_mean=0.602ms p99=3.718ms skew=1.245
+[ivf      ] n= 420000 recall=0.9854 q_mean=0.449ms p99=1.332ms skew=1.0333333333333334
+[ivf      ] n= 440000 recall=0.9870 q_mean=0.542ms p99=3.485ms skew=1.0954545454545455
+[ivf      ] n= 460000 recall=0.9820 q_mean=0.486ms p99=2.355ms skew=1.1217391304347826
+[ivf      ] n= 480000 recall=0.9854 q_mean=0.514ms p99=2.305ms skew=1.1458333333333333
+[ivf      ] n= 500000 recall=0.9852 q_mean=0.503ms p99=1.319ms skew=1.168
+[ivf      ] stale links 0/64416301 = 0.00%
+[ivf      ] total insert time 115.3s
+[baseline ] n= 500000 recall=0.9882 q_mean=0.446ms p99=1.202ms skew=None
+[baseline ] total insert time 503.3s
+
+arm        mode   param   recall      QPS  spread
+ivf_seg    graph     10   0.7354  12253.4   24.0%
+ivf_seg    graph     20   0.8538   8689.8   27.7%
+ivf_seg    graph     30   0.9022   6623.0   29.2%
+ivf_seg    graph     50   0.9436   4514.7   53.5%
+ivf_seg    graph     75   0.9658   2995.9   16.9%
+ivf_seg    graph    100   0.9768   2388.9   30.9%
+ivf_seg    graph    150   0.9892   1915.5    6.1%
+ivf_seg    graph    200   0.9942   1472.9    8.4%
+ivf_seg    graph    300   0.9970   1091.2    5.0%
+ivf_seg    graph    400   0.9976    906.4    5.1%
+ivf_seg    graph    600   0.9988    682.5    2.4%
+ivf_seg    graph    800   0.9988    552.6    5.3%
+ivf        graph     10   0.7896  11669.8   39.3%
+ivf        graph     20   0.8808   8218.8   24.8%
+ivf        graph     30   0.9204   6421.0    1.6%
+ivf        graph     50   0.9592   4430.9    3.7%
+ivf        graph     75   0.9762   3241.0    5.6%
+ivf        graph    100   0.9852   2591.6    1.8%
+ivf        graph    150   0.9924   1901.1    0.7%
+ivf        graph    200   0.9950   1531.2    3.8%
+ivf        graph    300   0.9982   1126.6    8.3%
+ivf        graph    400   0.9992    920.4    7.5%
+ivf        graph    600   0.9996    684.3    7.6%
+ivf        graph    800   0.9996    557.3    8.1%
+baseline   graph     10   0.7880  13808.1    3.4%
+baseline   graph     20   0.8962   9389.0    2.6%
+baseline   graph     30   0.9290   7093.5    1.6%
+baseline   graph     50   0.9612   4864.1    2.1%
+baseline   graph     75   0.9800   3393.2    7.5%
+baseline   graph    100   0.9882   2850.9    9.1%
+baseline   graph    150   0.9948   2079.7    8.0%
+baseline   graph    200   0.9970   1633.9    4.1%
+baseline   graph    300   0.9988   1243.3    1.2%
+baseline   graph    400   0.9996   1015.9    0.9%
+baseline   graph    600   0.9996    765.7    7.0%
+baseline   graph    800   0.9992    616.6    2.2%
+ivf_seg    flat       1   0.4540   5559.1    2.5%
+ivf_seg    flat       2   0.6420   3018.4    4.1%
+ivf_seg    flat       4   0.8098   1609.9    6.0%
+ivf_seg    flat       8   0.9390    822.3    2.0%
+ivf_seg    flat      16   0.9902    417.2    2.2%
+ivf_seg    flat      32   0.9990    218.2    2.8%
+ivf_seg    flat      64   0.9996    119.9    1.7%
+ivf_seg    flat     128   0.9996     59.1    1.4%
+ivf        flat       1   0.2646  24011.1   20.1%
+ivf        flat       2   0.4088  15897.1    3.2%
+ivf        flat       4   0.5658   9111.8    3.2%
+ivf        flat       8   0.7254   4807.5    3.1%
+ivf        flat      16   0.8534   2609.7    3.4%
+ivf        flat      32   0.9456   1409.4    3.4%
+ivf        flat      64   0.9860    725.1    6.7%
+ivf        flat     128   0.9970    386.6    1.0%
+
+deleted 50000 vectors in 9.99s (200 us each); deleted ids returned by queries: 0
+recall after deletion: {50: np.float64(0.9506), 100: np.float64(0.9792), 200: np.float64(0.9932), 400: np.float64(0.9968)} | stale links 0.96%
+[ivf_seg] rebalances=38 retrains=32 moves=1358007 (3.40 per insert) pause median=490ms max=1609ms total=22.2s
+[ivf_seg] insert batch (2000) median=353ms p99=2004ms max=2236ms
+[ivf] rebalances=38 retrains=0 moves=1358007 (3.40 per insert) pause median=584ms max=1751ms total=27.1s
+[ivf] insert batch (2000) median=394ms p99=2110ms max=2417ms
+saved -> /home/research/coen6317-project/ivf/results/stream_sift500k_seg.json

@@ -1,0 +1,110 @@
+k-means: K=1024 trained on the build prefix in 2.8s
+[ivf      ] n= 100000 recall=0.9894 q_mean=0.300ms p99=0.805ms skew=1.04
+[ivf      ] n= 120000 recall=0.9938 q_mean=0.284ms p99=0.757ms skew=1.2333333333333334
+[ivf      ] n= 140000 recall=0.9948 q_mean=0.264ms p99=0.669ms skew=1.0
+[ivf      ] n= 160000 recall=0.9930 q_mean=0.298ms p99=0.727ms skew=1.0875
+[ivf      ] n= 180000 recall=0.9906 q_mean=0.337ms p99=0.969ms skew=1.0
+[ivf      ] n= 200000 recall=0.9930 q_mean=0.305ms p99=0.812ms skew=1.14
+[ivf      ] n= 220000 recall=0.9932 q_mean=0.349ms p99=1.131ms skew=1.0
+[ivf      ] n= 240000 recall=0.9916 q_mean=0.322ms p99=0.972ms skew=1.0
+[ivf      ] n= 260000 recall=0.9906 q_mean=0.366ms p99=1.166ms skew=1.0
+[ivf      ] n= 280000 recall=0.9894 q_mean=0.398ms p99=1.663ms skew=1.25
+[ivf      ] n= 300000 recall=0.9878 q_mean=0.356ms p99=1.204ms skew=1.14
+[ivf      ] n= 320000 recall=0.9908 q_mean=0.358ms p99=1.664ms skew=1.04375
+[ivf      ] n= 340000 recall=0.9894 q_mean=0.367ms p99=0.846ms skew=1.2058823529411764
+[ivf      ] n= 360000 recall=0.9858 q_mean=0.369ms p99=1.298ms skew=1.038888888888889
+[ivf      ] n= 380000 recall=0.9842 q_mean=0.460ms p99=1.417ms skew=1.1473684210526316
+[ivf      ] n= 400000 recall=0.9898 q_mean=0.519ms p99=3.296ms skew=1.245
+[ivf      ] n= 420000 recall=0.9854 q_mean=0.482ms p99=1.457ms skew=1.0333333333333334
+[ivf      ] n= 440000 recall=0.9868 q_mean=0.527ms p99=3.461ms skew=1.0954545454545455
+[ivf      ] n= 460000 recall=0.9820 q_mean=0.482ms p99=2.255ms skew=1.1217391304347826
+[ivf      ] n= 480000 recall=0.9856 q_mean=0.506ms p99=2.622ms skew=1.1458333333333333
+[ivf      ] n= 500000 recall=0.9858 q_mean=0.471ms p99=1.248ms skew=1.168
+[ivf      ] stale links 0/64416623 = 0.00%
+[ivf      ] total insert time 103.5s
+[ivf_nobal] n= 100000 recall=0.9892 q_mean=0.315ms p99=0.729ms skew=1.04
+[ivf_nobal] n= 120000 recall=0.9936 q_mean=0.447ms p99=2.144ms skew=2.1334
+[ivf_nobal] n= 140000 recall=0.9888 q_mean=0.348ms p99=2.316ms skew=2.971485714285714
+[ivf_nobal] n= 160000 recall=0.9878 q_mean=0.453ms p99=2.388ms skew=3.60005
+[ivf_nobal] n= 180000 recall=0.9806 q_mean=0.498ms p99=2.646ms skew=4.088933333333333
+[ivf_nobal] n= 200000 recall=0.9836 q_mean=0.527ms p99=3.612ms skew=4.48004
+[ivf_nobal] n= 220000 recall=0.9818 q_mean=0.727ms p99=6.743ms skew=4.800036363636363
+[ivf_nobal] n= 240000 recall=0.9762 q_mean=0.639ms p99=3.864ms skew=5.0667
+[ivf_nobal] n= 260000 recall=0.9760 q_mean=0.822ms p99=3.727ms skew=5.292338461538462
+[ivf_nobal] n= 280000 recall=0.9792 q_mean=0.989ms p99=7.820ms skew=5.485742857142857
+[ivf_nobal] n= 300000 recall=0.9726 q_mean=0.822ms p99=6.411ms skew=5.65336
+[ivf_nobal] n= 320000 recall=0.9796 q_mean=0.855ms p99=13.015ms skew=5.800025
+[ivf_nobal] n= 340000 recall=0.9754 q_mean=1.119ms p99=5.673ms skew=5.929435294117647
+[ivf_nobal] n= 360000 recall=0.9794 q_mean=1.160ms p99=10.960ms skew=6.044466666666667
+[ivf_nobal] n= 380000 recall=0.9684 q_mean=0.861ms p99=7.724ms skew=6.1473894736842105
+[ivf_nobal] n= 400000 recall=0.9754 q_mean=1.065ms p99=14.305ms skew=6.24002
+[ivf_nobal] n= 420000 recall=0.9694 q_mean=0.970ms p99=7.352ms skew=6.323828571428572
+[ivf_nobal] n= 440000 recall=0.9768 q_mean=1.559ms p99=20.111ms skew=6.400018181818182
+[ivf_nobal] n= 460000 recall=0.9680 q_mean=1.473ms p99=18.043ms skew=6.469582608695652
+[ivf_nobal] n= 480000 recall=0.9784 q_mean=1.392ms p99=18.252ms skew=6.53335
+[ivf_nobal] n= 500000 recall=0.9690 q_mean=1.321ms p99=7.034ms skew=6.592016
+[ivf_nobal] stale links 0/47581903 = 0.00%
+[ivf_nobal] total insert time 79.4s
+[baseline ] n= 500000 recall=0.9888 q_mean=0.373ms p99=0.933ms skew=None
+[baseline ] total insert time 504.0s
+
+arm        mode   param   recall      QPS  spread
+ivf        graph     10   0.7912  12023.1    8.6%
+ivf        graph     20   0.8828   8206.6   11.2%
+ivf        graph     30   0.9224   6442.8    4.4%
+ivf        graph     50   0.9606   4431.8    4.6%
+ivf        graph     75   0.9776   3292.4    8.2%
+ivf        graph    100   0.9858   2574.3    9.3%
+ivf        graph    150   0.9924   1829.7    9.6%
+ivf        graph    200   0.9952   1425.1    4.2%
+ivf        graph    300   0.9982   1103.1   12.9%
+ivf        graph    400   0.9992    898.2    7.4%
+ivf        graph    600   0.9996    673.9    9.8%
+ivf        graph    800   0.9996    553.3    6.3%
+ivf_nobal  graph     10   0.7762   4818.0   27.1%
+ivf_nobal  graph     20   0.8750   3073.0   18.2%
+ivf_nobal  graph     30   0.9106   2367.1    0.9%
+ivf_nobal  graph     50   0.9420   1464.9   11.5%
+ivf_nobal  graph     75   0.9602   1094.5    5.5%
+ivf_nobal  graph    100   0.9690    866.0    4.4%
+ivf_nobal  graph    150   0.9794    623.3    4.1%
+ivf_nobal  graph    200   0.9830    493.8    5.8%
+ivf_nobal  graph    300   0.9860    376.5    1.5%
+ivf_nobal  graph    400   0.9880    302.1    5.8%
+ivf_nobal  graph    600   0.9908    237.8    1.9%
+ivf_nobal  graph    800   0.9932    198.2    1.1%
+baseline   graph     10   0.7950  13998.4    1.1%
+baseline   graph     20   0.8938   9298.7    1.2%
+baseline   graph     30   0.9308   7074.9    3.9%
+baseline   graph     50   0.9610   4812.9    1.5%
+baseline   graph     75   0.9800   3172.8   17.6%
+baseline   graph    100   0.9888   2833.7   11.7%
+baseline   graph    150   0.9956   2059.9    2.3%
+baseline   graph    200   0.9974   1651.0    1.7%
+baseline   graph    300   0.9984   1222.7    4.4%
+baseline   graph    400   0.9992    997.5    7.0%
+baseline   graph    600   0.9996    756.0    0.4%
+baseline   graph    800   0.9994    604.2    2.0%
+ivf        flat       1   0.2646  24681.4    8.5%
+ivf        flat       2   0.4088  16159.5    0.7%
+ivf        flat       4   0.5658   8963.1   41.2%
+ivf        flat       8   0.7254   4763.2    1.9%
+ivf        flat      16   0.8534   2581.2    2.3%
+ivf        flat      32   0.9456   1347.5    2.9%
+ivf        flat      64   0.9860    710.0    1.5%
+ivf        flat     128   0.9970    374.4    0.5%
+ivf_nobal  flat       1   0.2646  23611.7    2.9%
+ivf_nobal  flat       2   0.4088  15377.4    0.1%
+ivf_nobal  flat       4   0.5658   8911.9    8.5%
+ivf_nobal  flat       8   0.7254   4688.7    1.2%
+ivf_nobal  flat      16   0.8534   2554.9    6.7%
+ivf_nobal  flat      32   0.9456   1317.4    2.5%
+ivf_nobal  flat      64   0.9860    689.2    9.1%
+ivf_nobal  flat     128   0.9970    357.0    4.3%
+
+deleted 50000 vectors in 8.16s (163 us each); deleted ids returned by queries: 0
+recall after deletion: {50: np.float64(0.962), 100: np.float64(0.9872), 200: np.float64(0.9962), 400: np.float64(0.9982)} | stale links 1.17%
+[ivf] rebalances=38 moves=1358007 (3.40 per insert) pause median=515ms max=1511ms total=24.5s
+[ivf] insert batch (2000) median=385ms p99=2026ms max=2138ms
+[ivf_nobal] insert batch (2000) median=339ms p99=649ms max=657ms
+saved -> /home/research/coen6317-project/ivf/results/stream_sift500k.json
