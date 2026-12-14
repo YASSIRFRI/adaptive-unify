@@ -1,10 +1,14 @@
-Metadata-Version: 1.0
+Metadata-Version: 2.4
 Name: hannlib
 Version: 0.6.1
 Summary: hannlib
 Home-page: https://github.com/yurymalkov/hnsw
 Author: Yury Malkov and others
-Author-email: UNKNOWN
-License: UNKNOWN
-Description: hnsw
-Platform: UNKNOWN
+Requires-Dist: numpy
+Dynamic: author
+Dynamic: description
+Dynamic: home-page
+Dynamic: requires-dist
+Dynamic: summary
+
+hnsw
