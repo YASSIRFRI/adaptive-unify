@@ -1,11 +1,12 @@
 #include <pybind11/numpy.h>
 #include <pybind11/pybind11.h>
 #include <pybind11/stl.h>
-
 #include "ivf_hsig.h"
 
 namespace py = pybind11;
+using ivfhsig::CentroidMode;
 using ivfhsig::Index;
+using ivfhsig::SearchStrategy;
 
 class PyIndex
 {
@@ -23,13 +24,16 @@ class PyIndex
     auto sr = slot_ranges.request();
     auto ce = centroids.request();
     if (sr.ndim != 2 || sr.shape[1] != 2) throw std::runtime_error("slot_ranges must be Bx2");
-    // centroids: (B, K, dim) = an IVF per segment, or (K, dim) = one shared set
+    // centroids: (B, K, dim) = an IVF per segment, or (K, dim) = one shared codebook
     if (!((ce.ndim == 2 && ce.shape[1] == dim_) || (ce.ndim == 3 && ce.shape[2] == dim_)))
       throw std::runtime_error("centroids must be BxKxdim or Kxdim");
-    size_t C = ce.ndim == 3 ? ce.shape[0] : 1, K = ce.ndim == 3 ? ce.shape[1] : ce.shape[0];
+    const CentroidMode mode = ce.ndim == 3 ? CentroidMode::PerSegment : CentroidMode::Shared;
+    if (mode == CentroidMode::PerSegment && ce.shape[0] != sr.shape[0])
+      throw std::runtime_error("per-segment centroids need one codebook per segment (B x K x dim)");
+    size_t K = ce.ndim == 3 ? ce.shape[1] : ce.shape[0];
     std::vector<int64_t> lower(sr.shape[0]);
     for (ssize_t i = 0; i < sr.shape[0]; i++) lower[i] = ((int64_t *)sr.ptr)[2 * i];
-    ix_.reset(new Index(dim_, max_elements, lower, (float *)ce.ptr, C, K, M,
+    ix_.reset(new Index(dim_, max_elements, lower, (float *)ce.ptr, mode, K, M,
                         ef_construction, nprobe_build));
   }
 
@@ -71,26 +75,40 @@ class PyIndex
 
   size_t rebalance() { return ix_->Rebalance(threads_); }
   py::tuple count_stale() { auto r = ix_->CountStale(); return py::make_tuple(r.first, r.second); }
-  std::vector<size_t> get_slot_counts() const { return ix_->counts(); }
-  std::vector<int64_t> get_bounds() const { return ix_->bounds(); }
+  std::vector<size_t> get_slot_counts() const { return ix_->segment_sizes(); }
+  std::vector<int64_t> get_bounds() const { return ix_->segment_bounds(); }
   py::list get_rebalance_log() const
   {
     py::list out;
-    for (auto &e : ix_->log())
+    for (auto &e : ix_->rebalance_log())
     {
-      py::dict d; d["n"] = e.n; d["moves"] = e.moves; d["retrains"] = e.retrains; d["seconds"] = e.seconds;
+      py::dict d; d["n"] = e.live_count; d["moves"] = e.num_moved; d["retrains"] = e.num_retrained; d["seconds"] = e.seconds;
       out.append(d);
     }
     return out;
   }
   void set_ef(size_t v) { ix_->set_ef(v); }
-  void set_al(size_t v) { ix_->set_al(v); }
+  void set_al(size_t v) { ix_->set_activated_links(v); }
   void set_nprobe(size_t v) { ix_->set_nprobe(v); }
-  void set_search_strategy(int v) { ix_->set_strategy(v); }
-  void set_auto_balance(double v) { ix_->set_auto_balance(v); }
+  // Python keeps passing an int: 0 = graph, 1 = IVF scan.
+  void set_search_strategy(int v)
+  {
+    switch (v)
+    {
+      case 0:
+        ix_->set_search_strategy(SearchStrategy::Graph);
+        break;
+      case 1:
+        ix_->set_search_strategy(SearchStrategy::IvfScan);
+        break;
+      default:
+        throw std::runtime_error("search strategy must be 0 (graph) or 1 (IVF scan)");
+    }
+  }
+  void set_auto_balance(double v) { ix_->set_auto_rebalance_ratio(v); }
   void set_repair_nprobe(size_t v) { ix_->set_repair_nprobe(v); }
   void set_num_threads(int t) { threads_ = t; }
-  size_t element_count() const { return ix_->live(); }
+  size_t element_count() const { return ix_->live_count(); }
 
  private:
   int dim_;
